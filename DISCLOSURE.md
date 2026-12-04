@@ -16,4 +16,4 @@ Installed from npm and used as libraries (each under its own licence; see the pa
 All data is fictional (Cedar Heights, Maple Court, `*.example.test` emails). No real client data and no live credentials are in the repository; only `server/.env.example` is committed.
 
 ## Actual hours spent
-_(to be filled in by me)_ ______ hours
+4 hours
