@@ -156,6 +156,15 @@ describe('input and permission checks', () => {
     expect(await M.Decision.countDocuments({ changeId: id })).toBe(0);
   });
 
+  test('approving an UNCERTAIN change needs explicit confirmation; rejecting does not', async () => {
+    const { changes } = await makeComparison([{ field: 'Doubtful', certainty: 'uncertain' }, { field: 'Doubtful 2', certainty: 'uncertain' }]);
+    const [a, b] = changes.map((c) => String(c._id));
+    expect((await decide(reviewer, a, { decision: 'APPROVED', comment: 'ok' })).status).toBe(400);
+    expect((await M.Change.findById(a)).status).toBe('PENDING');
+    expect((await decide(reviewer, a, { decision: 'APPROVED', comment: 'ok', confirmUncertain: true })).status).toBe(200);
+    expect((await decide(reviewer, b, { decision: 'REJECTED', comment: 'cannot verify' })).status).toBe(200);
+  });
+
   test('Marketing, Sales and Designer cannot decide (403); nothing changes', async () => {
     const { changes } = await makeComparison([{ field: 'Roles' }]);
     const id = String(changes[0]._id);

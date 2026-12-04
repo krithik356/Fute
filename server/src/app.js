@@ -30,7 +30,7 @@ app.use('/api', apiNotFound);
 
 // In production Express also serves the built React app (single deployable).
 const clientDist = path.join(__dirname, '../../client/dist');
-if (env.NODE_ENV === 'production' && fs.existsSync(clientDist)) {
+if (env.NODE_ENV !== 'test' && fs.existsSync(clientDist)) {
   app.use(express.static(clientDist));
   app.get('*', (req, res) => res.sendFile(path.join(clientDist, 'index.html')));
 }

@@ -1,15 +1,37 @@
-// One change, shown the same way on every screen.
-export default function ChangeCard({ change: c, children }) {
+import { Icon, Pill, StatusPill, sentence } from '../ui.jsx';
+
+// One change, shown the same way on every screen. Left stripe colour = how certain the AI was.
+export default function ChangeCard({ change: c, showStatus = false, children }) {
+  const versions = c.toVersionNo ? ` · v${c.fromVersionNo} → v${c.toVersionNo}` : '';
   return (
-    <article className="change">
-      <strong>{c.field}</strong> <span className={`badge ${c.certainty}`}>{c.certainty}</span>{' '}
-      <span className="badge dept">{c.department}</span>{' '}
-      {c.status && <span className={`badge ${c.status}`}>{c.status}</span>}
-      {c.projectName && <small> · {c.projectName}{c.toVersionNo ? ` · v${String(c.fromVersionNo)} → v${String(c.toVersionNo)}` : ''}</small>}
-      <p>{c.oldValue || '—'} → <b>{c.newValue || '—'}</b></p>
-      <small>Old: “{c.oldEvidence}” · New: “{c.newEvidence}”</small>
-      {c.suggestedAction && <p><em>Suggested action:</em> {c.suggestedAction}</p>}
-      {c.certainty === 'uncertain' && <p className="error">Evidence could not be verified in the documents. Check before approving.</p>}
+    <article className={`change ${c.certainty}`}>
+      <div className="change-top">
+        <div>
+          <h3 className="change-title">{sentence(c.field)}</h3>
+          {c.projectName && <div className="change-meta">{c.projectName}{versions}</div>}
+        </div>
+        <div className="pills">
+          {showStatus && <StatusPill value={c.status} />}
+          <Pill kind="brand">{c.department}</Pill>
+          <StatusPill value={c.certainty} />
+        </div>
+      </div>
+
+      <div className="diff">
+        <span className="val old">{c.oldValue || 'none'}</span>
+        <Icon name="arrow" size={16} />
+        <span className="val new">{c.newValue || 'none'}</span>
+      </div>
+
+      <div className="quotes">
+        <p className="quote"><b>Before</b>{c.oldEvidence ? `“${c.oldEvidence}”` : '—'}</p>
+        <p className="quote"><b>After</b>{c.newEvidence ? `“${c.newEvidence}”` : '—'}</p>
+      </div>
+
+      {c.suggestedAction && <p className="action"><Icon name="sparkles" size={16} /><span><b>Suggested action:</b> {c.suggestedAction}</span></p>}
+      {c.certainty === 'uncertain' && (
+        <div className="notice bad"><Icon name="alert" />The quoted evidence could not be found in the documents. Check the source before approving.</div>
+      )}
       {children}
     </article>
   );
