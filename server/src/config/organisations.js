@@ -14,6 +14,9 @@ module.exports = [
       { name: 'Alpha Designer', email: 'designer@alpha.example.test', role: ROLES.DESIGNER, department: 'Design', passwordEnv: 'SEED_PASSWORD_ALPHA_DESIGNER' },
       { name: 'Alpha Reviewer', email: 'reviewer@alpha.example.test', role: ROLES.REVIEWER, department: 'Management', passwordEnv: 'SEED_PASSWORD_ALPHA_REVIEWER' },
       { name: 'Alpha Marketing', email: 'marketing@alpha.example.test', role: ROLES.MARKETING, department: 'Marketing', passwordEnv: 'SEED_PASSWORD_ALPHA_MARKETING' },
+      // Alerts are routed by department. The AI tags buyer-facing date/price changes as "Sales",
+      // so a Sales user is needed for those alerts to have a recipient.
+      { name: 'Alpha Sales', email: 'sales@alpha.example.test', role: ROLES.MARKETING, department: 'Sales', passwordEnv: 'SEED_PASSWORD_ALPHA_SALES' },
     ],
   },
   {

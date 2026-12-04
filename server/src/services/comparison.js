@@ -61,7 +61,8 @@ async function run(comparison) {
     }
   } catch (err) {
     if (err.usage) usage = err.usage;
-    console.error(`Comparison ${_id} failed:`, err.name, err.message);
+    // Log the error TYPE only: provider messages can echo parts of credentials.
+    console.error(`Comparison ${_id} failed: ${err.name}`);
     await Comparison.updateOne({ _id, orgId }, { status: STATUS.FAILED, error: safeMessage(err), tokenUsage: usage });
   }
   const done = await Comparison.findById(_id).lean();

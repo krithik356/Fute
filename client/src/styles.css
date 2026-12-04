@@ -24,3 +24,10 @@ th, td { text-align: left; padding: 0.35rem 0.25rem; border-top: 1px solid #ecef
 .badge.PROCESSING, .badge.inferred { background: #fff8c5; }
 .change { border: 1px solid #eceff2; border-radius: 6px; padding: 0.5rem 0.75rem; margin-top: 0.5rem; }
 .change p { margin: 0.25rem 0; }
+.tabs { display: flex; gap: 0.5rem; max-width: 760px; margin: 1rem auto 0; padding: 0 1rem; }
+.badge.APPROVED { background: #dafbe1; }
+.badge.REJECTED { background: #ffebe9; }
+.badge.PENDING { background: #fff8c5; }
+.history { font-size: 0.85rem; color: #57606a; margin: 0.25rem 0; }
+.alert.read { opacity: 0.55; }
+.row input { flex: 1; min-width: 12rem; }

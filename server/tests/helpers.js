@@ -7,12 +7,14 @@ const PASSWORDS = {
   SEED_PASSWORD_ALPHA_DESIGNER: 'test-designer-pw',
   SEED_PASSWORD_ALPHA_REVIEWER: 'test-reviewer-pw',
   SEED_PASSWORD_ALPHA_MARKETING: 'test-marketing-pw',
+  SEED_PASSWORD_ALPHA_SALES: 'test-sales-pw',
   SEED_PASSWORD_BETA_REVIEWER: 'test-beta-pw',
 };
 const USERS = {
   designer: ['designer@alpha.example.test', PASSWORDS.SEED_PASSWORD_ALPHA_DESIGNER],
   alphaReviewer: ['reviewer@alpha.example.test', PASSWORDS.SEED_PASSWORD_ALPHA_REVIEWER],
   marketing: ['marketing@alpha.example.test', PASSWORDS.SEED_PASSWORD_ALPHA_MARKETING],
+  sales: ['sales@alpha.example.test', PASSWORDS.SEED_PASSWORD_ALPHA_SALES],
   betaReviewer: ['reviewer@beta.example.test', PASSWORDS.SEED_PASSWORD_BETA_REVIEWER],
 };
 

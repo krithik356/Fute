@@ -24,6 +24,8 @@ app.use('/api/projects/:id/comparisons', comparisons.projectRouter);
 app.use('/api/comparisons', comparisons.directRouter);
 app.use('/api/projects', require('./routes/projects'));
 app.use('/api/changes', require('./routes/changes'));
+app.use('/api/feed', require('./routes/feed'));
+app.use('/api/alerts', require('./routes/alerts'));
 app.use('/api', apiNotFound);
 
 // In production Express also serves the built React app (single deployable).
