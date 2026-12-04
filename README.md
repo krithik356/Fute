@@ -42,6 +42,7 @@ Only `server/.env.example` is committed. Real values live in `server/.env` (git-
 | `OPENAI_MODEL` | Model name, e.g. `gpt-5.4-mini` (never hard-coded) |
 | `OPENAI_TIMEOUT_MS` | AI call timeout (default 30000) |
 | `MAX_UPLOAD_MB` | Upload size limit (default 5) |
+| `TRUST_PROXY_HOPS` | Proxies in front of the app (default 1; `2` when Vercel proxies to Render) |
 | `SEED_PASSWORD_ALPHA_DESIGNER`, `..._ALPHA_REVIEWER`, `..._ALPHA_MARKETING`, `..._ALPHA_SALES`, `..._BETA_REVIEWER` | Seed passwords, one per user |
 
 ## Commands
@@ -159,10 +160,13 @@ Errors: `401` not signed in, `403` wrong role or bad CSRF token, `404` not found
 - **How 100 organisations share one codebase.** One deployment, one database. Every tenant document carries `orgId`, which comes from the verified session and is added to every query. A tenant is a config entry plus `npm run seed`: name, branding (the UI re-colours itself from it), approval settings, projects and users. No code is copied. Cost of adding an organisation is one config block; isolation is enforced centrally (`requireAuth`, `loadProject`) and tested.
 
 ## Deployment notes
-*Not yet performed. Plan, to be executed and documented at the end:*
-1. One web service runs `npm run install:all && npm run build` then `NODE_ENV=production npm start`; Express serves the React build, so UI and API share one origin (needed for cookies and CSRF).
-2. Set all variables from the table above in the host's secret settings. Use a **fresh `JWT_SECRET`** and strong seed passwords for the hosted instance.
-3. Atlas: a dedicated database user with read/write on this database only, and network access restricted to the host's addresses where possible.
-4. Run `npm run seed` once against the hosted database.
-5. **Restricted temporary demo:** seeded fictional accounts only, a low spend limit on the OpenAI key, and a stated expiry; take it down afterwards and rotate the key.
-6. `trust proxy` is already enabled in production so rate limits see real client IPs.
+Frontend on **Vercel**, backend on **Render** (Docker). *Status: being deployed; this section describes the setup.*
+
+**Why Vercel proxies `/api`.** The session cookie is `SameSite=Strict` and CSRF uses a cookie the page must read, so the browser must see **one origin**. `client/vercel.json` rewrites `/api/*` to the Render service. The browser only ever talks to the Vercel domain; Vercel forwards API calls (including `Set-Cookie`) to Render. The Render URL also serves the full app on its own as a fallback.
+
+1. **Backend (Render):** New Web Service from the GitHub repo, runtime **Docker**, health check path `/api/health`. Environment variables: `MONGODB_URI` (demo database), `JWT_SECRET` (fresh, 32+ chars), `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_TIMEOUT_MS`, `MAX_UPLOAD_MB`, `TRUST_PROXY_HOPS=2`. Render provides `PORT`.
+2. **Seed once** against the demo database from a trusted machine, with strong passwords passed as environment variables (`npm run seed`).
+3. **Frontend (Vercel):** import the repo, **Root Directory `client`**, framework Vite. Put the Render URL in `client/vercel.json`.
+4. **Atlas:** a database user limited to the demo database; network access open (`0.0.0.0/0`) because Render and Vercel have no fixed IPs, so rely on the strong DB password.
+5. **Restricted temporary demo:** seeded fictional accounts only, a low spend limit on the OpenAI key, a stated expiry; delete the services and rotate the key afterwards.
+6. **Free-tier note:** a sleeping Render service takes about a minute to wake. Open `/api/health` before a demo.

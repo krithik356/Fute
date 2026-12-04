@@ -8,7 +8,8 @@ const { csrfProtection } = require('./middleware/csrf');
 const { apiNotFound, errorHandler } = require('./middleware/errors');
 
 const app = express();
-if (env.NODE_ENV === 'production') app.set('trust proxy', 1); // behind the host's proxy: real client IPs for rate limiting
+// Behind the host's proxy (and Vercel's, if used): real client IPs for rate limiting.
+if (env.NODE_ENV === 'production') app.set('trust proxy', env.TRUST_PROXY_HOPS);
 
 app.use(helmet());
 app.use(express.json({ limit: '100kb' }));
