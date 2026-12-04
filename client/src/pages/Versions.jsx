@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
+import Compare from './Compare.jsx';
 
 // Version history for one project. Designers also get the upload form.
 // The server enforces who may upload; `canUpload` only decides whether to show the form.
@@ -40,6 +41,7 @@ export default function Versions({ project, canUpload }) {
   }
 
   return (
+    <>
     <section className="card">
       <h2>{project.name}: versions</h2>
 
@@ -62,5 +64,7 @@ export default function Versions({ project, canUpload }) {
         </details>
       ))}
     </section>
+    {versions.length >= 2 && <Compare key={`${project._id}-${versions.length}`} project={project} versions={versions} />}
+    </>
   );
 }

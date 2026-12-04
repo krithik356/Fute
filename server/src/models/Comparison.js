@@ -21,7 +21,8 @@ const comparisonSchema = new mongoose.Schema(
 );
 
 comparisonSchema.index({ orgId: 1, projectId: 1 });
-// Lookup used to reuse a successful comparison instead of paying for the AI call again.
-comparisonSchema.index({ orgId: 1, fromVersionId: 1, toVersionId: 1, status: 1 });
+// One comparison per version pair: lets us reuse a successful result instead of paying for the AI
+// call again, and stops two simultaneous requests from creating duplicates.
+comparisonSchema.index({ orgId: 1, fromVersionId: 1, toVersionId: 1 }, { unique: true });
 
 module.exports = mongoose.model('Comparison', comparisonSchema);

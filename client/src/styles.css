@@ -15,3 +15,12 @@ button.active { outline: 2px solid #1b1f24; }
 details { border-top: 1px solid #eceff2; padding: 0.5rem 0; }
 summary { cursor: pointer; }
 pre { white-space: pre-wrap; background: #f6f7f9; padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0 0; max-height: 18rem; overflow: auto; }
+select { padding: 0.4rem; font-size: 0.95rem; }
+table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+th, td { text-align: left; padding: 0.35rem 0.25rem; border-top: 1px solid #eceff2; font-size: 0.9rem; }
+.badge { font-size: 0.75rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: #eceff2; }
+.badge.READY, .badge.stated { background: #dafbe1; }
+.badge.FAILED, .badge.uncertain { background: #ffebe9; }
+.badge.PROCESSING, .badge.inferred { background: #fff8c5; }
+.change { border: 1px solid #eceff2; border-radius: 6px; padding: 0.5rem 0.75rem; margin-top: 0.5rem; }
+.change p { margin: 0.25rem 0; }

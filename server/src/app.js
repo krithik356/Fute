@@ -18,7 +18,10 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.use('/api', csrfProtection);
 app.use('/api/auth', require('./routes/auth'));
+const comparisons = require('./routes/comparisons');
 app.use('/api/projects/:id/versions', require('./routes/versions'));
+app.use('/api/projects/:id/comparisons', comparisons.projectRouter);
+app.use('/api/comparisons', comparisons.directRouter);
 app.use('/api/projects', require('./routes/projects'));
 app.use('/api/changes', require('./routes/changes'));
 app.use('/api', apiNotFound);

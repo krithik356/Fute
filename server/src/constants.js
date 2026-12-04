@@ -28,6 +28,9 @@ const DECISIONS = Object.freeze({
   REJECTED: 'REJECTED',
 });
 
+// Departments an AI-detected change can affect (who must react, e.g. brochure vs sales pitch).
+const DEPARTMENTS = Object.freeze(['Marketing', 'Sales']);
+
 const values = (o) => Object.values(o);
 
-module.exports = { ROLES, COMPARISON_STATUS, CHANGE_STATUS, CERTAINTY, DECISIONS, values };
+module.exports = { ROLES, COMPARISON_STATUS, CHANGE_STATUS, CERTAINTY, DECISIONS, DEPARTMENTS, values };

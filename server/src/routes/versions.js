@@ -1,28 +1,17 @@
 const express = require('express');
 const multer = require('multer');
 const env = require('../config/env');
-const { Project, DocumentVersion } = require('../models');
+const { DocumentVersion } = require('../models');
 const { ROLES } = require('../constants');
-const { asyncHandler, toObjectId, notFound, HttpError } = require('../lib/http');
+const { asyncHandler, HttpError } = require('../lib/http');
 const { extractText, safeFilename } = require('../lib/extractText');
 const { requireAuth, requireRole } = require('../middleware/auth');
+const loadProject = require('../middleware/loadProject');
 
 const router = express.Router({ mergeParams: true }); // gives us :id from /api/projects/:id/versions
 router.use(requireAuth);
 
 // Role is checked first (403), then the project is looked up inside the caller's organisation (404).
-async function loadProject(req, res, next) {
-  try {
-    const id = toObjectId(req.params.id);
-    const project = id && (await Project.findOne({ _id: id, orgId: req.user.orgId }).lean());
-    if (!project) return notFound(res);
-    req.project = project;
-    next();
-  } catch (err) {
-    next(err);
-  }
-}
-
 // Files are held in memory only (never written to disk), one file per request, size-capped.
 const upload = multer({
   storage: multer.memoryStorage(),
